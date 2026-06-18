@@ -1,0 +1,253 @@
+/* =========================================================================
+   BrandBridge Design Tokens
+   Default: warm-paper light. Opt-in dark via [data-theme="dark"] on <html>.
+   Cards stay near-white for contrast, but the canvas is softened so the
+   eyes get a rest from a wall of pure #FFF.
+   ========================================================================= */
+
+:root {
+  color-scheme: light;
+  /* --- Brand blues (gentle, not loud) --- */
+  --blue-50:  #EFF6FF;
+  --blue-100: #DBEAFE;
+  --blue-200: #BFDBFE;
+  --blue-300: #93C5FD;
+  --blue-400: #60A5FA;
+  --blue-500: #3B82F6;   /* primary */
+  --blue-600: #2563EB;
+  --blue-700: #1D4ED8;
+  --blue-800: #1E40AF;
+
+  /* --- Inks (text + neutral surfaces) --- */
+  --ink-25:  #F8FAFC;
+  --ink-50:  #F1F5F9;
+  --ink-100: #E2E8F0;
+  --ink-200: #CBD5E1;
+  --ink-300: #94A3B8;
+  --ink-400: #64748B;
+  --ink-500: #475569;
+  --ink-600: #334155;
+  --ink-700: #1E293B;
+  --ink-800: #0F172A;
+  --ink-900: #020617;
+
+  --white:  #FFFFFF;
+  --black:  #0F172A;
+
+  /* --- Semantic --- */
+  --good:      #10B981;
+  --good-50:   #ECFDF5;
+  --good-100:  #D1FAE5;
+  --warn:      #F59E0B;
+  --warn-50:   #FFFBEB;
+  --warn-100:  #FEF3C7;
+  --danger:    #EF4444;
+  --danger-50: #FEF2F2;
+  --danger-100:#FEE2E2;
+
+  /* --- Channel tints --- */
+  --ch-linkedin:  #0A66C2;
+  --ch-instagram: #E1306C;
+  --ch-facebook:  #1877F2;
+  --ch-x:         #0F172A;
+  --ch-tiktok:    #FE2C55;
+  --ch-bluesky:   #0085FF;
+  --ch-truth:     #5D2A9B;
+  --ch-reddit:    #FF4500;
+  --ch-snap:      #D4A700;
+  --ch-email:     #7C3AED;
+
+  /* --- Surfaces --- */
+  --surface-canvas:  #F1F2F6;        /* warm-cool off-white, calmer than pure #FFF */
+  --surface-page:    #FAFBFD;
+  --surface-card:    #FFFFFF;        /* cards stay white so they pop against canvas */
+  --surface-soft:    #EEF1F6;        /* recessed surface (e.g. pill tracks) */
+  --surface-tint:    #EAF1FB;        /* gentle blue wash */
+  --surface-raised:  #FFFFFF;        /* alias for elevated surfaces */
+  --surface-overlay: rgba(15, 23, 42, 0.55);
+  --surface-glass:   rgba(255, 255, 255, 0.72);
+  --surface-on-brand:#FFFFFF;        /* always-light text/icon on coloured fills */
+
+  /* --- Borders --- */
+  --border-subtle:  #E7EBF1;
+  --border-default: #DCE2EB;
+  --border-strong:  #C4CDD9;
+  --border-blue:    #DBEAFE;
+  --border-focus:   var(--blue-500);
+
+  /* --- Text --- */
+  --text-primary:   var(--ink-800);
+  --text-secondary: var(--ink-500);
+  --text-tertiary:  var(--ink-400);
+  --text-disabled:  var(--ink-300);
+  --text-inverse:   var(--white);
+  --text-brand:     var(--blue-600);
+  --text-on-brand:  var(--white);
+
+  /* --- Type --- */
+  --font-sans:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+                  "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-2xs: 11px;
+  --fs-xs:  12px;
+  --fs-sm:  13px;
+  --fs-base:14px;
+  --fs-md:  15px;
+  --fs-lg:  17px;
+  --fs-xl:  20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 30px;
+  --fs-4xl: 38px;
+  --fs-5xl: 52px;
+
+  --lh-tight: 1.1;
+  --lh-snug:  1.3;
+  --lh-base:  1.55;
+  --lh-loose: 1.75;
+
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  --tracking-tight:   -0.02em;
+  --tracking-snug:    -0.01em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.02em;
+  --tracking-eyebrow: 0.10em;
+
+  /* --- Spacing (4px grid) --- */
+  --s-0:  0;
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  20px;
+  --s-6:  24px;
+  --s-7:  28px;
+  --s-8:  32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-14: 56px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+
+  /* --- Radii (soft rounded — calmer feel) --- */
+  --r-xs:  4px;
+  --r-sm:  6px;
+  --r-md:  10px;
+  --r-lg:  14px;
+  --r-xl:  20px;
+  --r-2xl: 24px;
+  --r-pill: 999px;
+
+  /* --- Elevation (gentle, low-saturation) --- */
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-2: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-3: 0 12px 28px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-4: 0 24px 60px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-glow:  0 0 0 4px rgba(59, 130, 246, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  --shadow-danger:0 0 0 3px rgba(239, 68, 68, 0.20);
+
+  /* --- Layout --- */
+  --content-max: 1080px;
+
+  /* --- Motion --- */
+  --ease-standard:   cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:         cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:        cubic-bezier(0, 0, 0.2, 1);
+  --dur-instant:     80ms;
+  --dur-fast:        180ms;
+  --dur-base:        280ms;
+  --dur-slow:        500ms;
+
+  /* --- z-index --- */
+  --z-base:    1;
+  --z-raised:  10;
+  --z-sticky:  100;
+  --z-overlay: 800;
+  --z-modal:   900;
+  --z-toast:   1000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-fast:    0ms;
+    --dur-base:    0ms;
+    --dur-slow:    0ms;
+  }
+}
+
+/* =========================================================================
+   DARK THEME — opt-in via [data-theme="dark"] on <html>
+   Keeps the same brand identity; flips surfaces to a cool deep navy.
+   ========================================================================= */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Inks (used as text + neutral fills) — flipped */
+  --ink-25:  #0A1120;
+  --ink-50:  #111A2C;
+  --ink-100: #18233A;
+  --ink-200: #243149;
+  --ink-300: #344560;
+  --ink-400: #6B7A93;
+  --ink-500: #94A2B8;
+  --ink-600: #B6C2D6;
+  --ink-700: #D4DCE8;
+  --ink-800: #E6EBF3;
+  --ink-900: #F5F7FB;
+
+  /* Surfaces — soft layered navys */
+  --surface-canvas:  #0C1220;
+  --surface-page:    #111A2C;
+  --surface-card:    #161F33;
+  --surface-soft:    #1B243A;
+  --surface-tint:    #1E2A45;
+  --surface-raised:  #1C2640;
+  --surface-overlay: rgba(0, 0, 0, 0.65);
+  --surface-glass:   rgba(22, 31, 51, 0.72);
+  --surface-on-brand:#FFFFFF;
+
+  /* Borders */
+  --border-subtle:  #1E2940;
+  --border-default: #283450;
+  --border-strong:  #3A4A66;
+  --border-blue:    #2A3A5C;
+
+  /* Text */
+  --text-primary:   var(--ink-800);
+  --text-secondary: var(--ink-500);
+  --text-tertiary:  var(--ink-400);
+  --text-disabled:  var(--ink-300);
+  --text-inverse:   var(--ink-900);
+  --text-brand:     var(--blue-300);
+  --text-on-brand:  #FFFFFF;
+
+  /* Light-blue scale doubles as background tint in many places — dim it */
+  --blue-50:  #16223C;
+  --blue-100: #1A2A48;
+  --blue-200: #213557;
+
+  /* Semantic surface tints — keep readable on dark */
+  --good-50:   #0F2B22;
+  --good-100:  #143A2D;
+  --warn-50:   #2A2008;
+  --warn-100:  #3A2D0F;
+  --danger-50: #2C1213;
+  --danger-100:#3A1818;
+
+  /* Shadows — deeper, no blue cast (looks weird on dark) */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-3: 0 12px 28px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.40);
+  --shadow-4: 0 24px 60px rgba(0, 0, 0, 0.60), 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-glow:  0 0 0 4px rgba(96, 165, 250, 0.20);
+  --shadow-focus: 0 0 0 3px rgba(96, 165, 250, 0.40);
+}

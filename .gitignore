@@ -1,0 +1,20 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Secrets / env — BrandBridge keeps your API key in the browser, never in a file.
+# Still: never commit a key.
+.env
+.env.*
+
+# Dependencies / build output (none today — just in case)
+node_modules/
+dist/
+*.log

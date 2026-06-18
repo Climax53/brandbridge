@@ -1,0 +1,149 @@
+/* =========================================================================
+   Base — reset, root typography, focus, scrollbars, utilities
+   Soft white + light blue.
+   ========================================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol, fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol { list-style: none; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--text-primary);
+  background-color: var(--surface-canvas);
+  min-height: 100vh;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+svg { fill: currentColor; }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a { color: var(--text-brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+[data-theme="dark"] a { color: var(--blue-300); }
+
+[hidden] { display: none !important; }
+
+/* --- Headings --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+}
+h1 { font-size: var(--fs-3xl); line-height: var(--lh-tight); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+h4 { font-size: var(--fs-md); font-weight: 600; }
+h5 { font-size: var(--fs-sm); font-weight: 600; }
+h6 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--text-tertiary);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+p { color: var(--text-secondary); }
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 92%;
+}
+
+/* --- Focus rings --- */
+:focus { outline: none; }
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: inherit;
+}
+
+/* --- Scrollbars (track + thumb pulled from semantic tokens) --- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar         { width: 10px; height: 10px; }
+::-webkit-scrollbar-track   { background: transparent; }
+::-webkit-scrollbar-thumb   {
+  background: var(--border-strong);
+  border-radius: var(--r-pill);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--blue-400); background-clip: padding-box; }
+
+/* --- Selection --- */
+::selection {
+  background: var(--blue-200);
+  color: var(--text-primary);
+}
+
+/* --- Skip link --- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  background: var(--blue-600);
+  color: var(--white);
+  font-weight: 600;
+  border-radius: var(--r-sm);
+  z-index: var(--z-toast);
+}
+.skip-link:focus-visible { left: var(--s-4); }
+
+/* --- Utility --- */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+.text-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.text-mono    { font-family: var(--font-mono); }
+.text-strong  { color: var(--text-primary); font-weight: var(--fw-semibold); }
+.text-muted   { color: var(--text-tertiary); }
+.text-success { color: var(--good); }
+.text-warning { color: var(--warn); }
+.text-danger  { color: var(--danger); }
+.text-brand   { color: var(--blue-600); }
+
+.divider { height: 1px; background: var(--border-subtle); width: 100%; }

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>BrandBridge — One voice for your brand</title>
+
+  <script>
+    // Apply persisted/preferred theme before paint to avoid a flash.
+    (function () {
+      try {
+        var saved = localStorage.getItem("bb.theme");
+        var prefers = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved || (prefers ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (_) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta name="description" content="A simple tool for keeping every social post in one consistent brand voice. Define the voice once, paste a draft, get an on-brand version back." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%2360A5FA'/%3E%3Cstop offset='1' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 11 L16 7 L23 11 L23 21 L16 25 L9 21 Z' stroke='white' stroke-width='1.6' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2' fill='white'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-bg" aria-hidden="true">
+    <div class="page-bg-orb page-bg-orb-1"></div>
+    <div class="page-bg-orb page-bg-orb-2"></div>
+  </div>
+
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a class="wordmark" href="#dashboard" aria-label="BrandBridge">
+        <span class="wordmark-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <defs>
+              <linearGradient id="hg" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#60A5FA"/>
+                <stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="8" fill="url(#hg)"/>
+            <path d="M9 11 L16 7 L23 11 L23 21 L16 25 L9 21 Z" stroke="white" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+            <circle cx="16" cy="16" r="2" fill="white"/>
+          </svg>
+        </span>
+        <span class="wordmark-text">
+          <span class="wordmark-name">BrandBridge</span>
+          <span class="wordmark-tag">One voice. Every post.</span>
+        </span>
+      </a>
+
+      <div class="header-controls" id="header-controls" hidden>
+        <div class="brand-switcher" id="brand-switcher">
+          <button type="button" class="brand-switcher-btn" id="brand-switcher-btn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="brand-switcher-avatar" id="brand-switcher-avatar" aria-hidden="true">B</span>
+            <span class="brand-switcher-meta">
+              <span class="brand-switcher-label">Brand</span>
+              <span class="brand-switcher-name" id="brand-switcher-name">—</span>
+            </span>
+            <svg class="brand-switcher-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="brand-switcher-menu" id="brand-switcher-menu" role="listbox" hidden>
+            <ul class="brand-switcher-list" id="brand-switcher-list"></ul>
+            <button type="button" class="brand-switcher-add" id="brand-switcher-add">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Add a brand
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+
+        <nav class="tabs" role="tablist" aria-label="Sections">
+          <button class="tab" role="tab" data-tab="dashboard" aria-selected="true">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="tab" role="tab" data-tab="voice" aria-selected="false">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 L4 6 V12 C4 17 8 21 12 22 C16 21 20 17 20 12 V6 Z"/></svg>
+            <span>Brand Voice</span>
+          </button>
+          <button class="tab" role="tab" data-tab="compose" aria-selected="false">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 L4 16 L16 4 L20 8 L8 20 Z"/><path d="M14 6 L18 10"/></svg>
+            <span>Compose</span>
+          </button>
+          <button class="tab" role="tab" data-tab="settings" aria-selected="false">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9 1.7 1.7 0 0 0 4.3 7.2l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- ================== EMPTY STATE (no brands) ================== -->
+    <section class="empty-state" id="empty-state" hidden>
+      <div class="empty-state-card">
+        <div class="empty-state-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 22 L32 14 L46 22 L46 42 L32 50 L18 42 Z"/>
+            <circle cx="32" cy="32" r="4"/>
+          </svg>
+        </div>
+        <h1 class="empty-state-title">Welcome to BrandBridge.</h1>
+        <p class="empty-state-sub">Each brand has its own voice, dashboard, and analytics. Add your first brand to get started.</p>
+        <button type="button" class="btn btn-primary btn-xl" id="empty-add-brand">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add a brand
+        </button>
+      </div>
+    </section>
+
+    <!-- ================== DASHBOARD ================== -->
+    <section class="panel" data-panel="dashboard" aria-labelledby="dashboard-h" data-active="true" hidden>
+      <div class="hero">
+        <div class="hero-text">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Dashboard</span>
+          <h1 id="dashboard-h"><span id="dashboard-brand-name">Brand</span></h1>
+          <p class="hero-sub" id="dashboard-brand-sub">Stats and quick links to every channel.</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="dashboard-add-brand">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Add brand
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm btn-danger-ghost" id="dashboard-delete-brand">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"/></svg>
+            Delete brand
+          </button>
+        </div>
+      </div>
+
+      <div class="stat-row" id="stat-row">
+        <div class="stat-card" data-stat="followers">
+          <header class="stat-card-head">
+            <span class="stat-card-label">Total followers</span>
+            <span class="stat-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+            </span>
+          </header>
+          <span class="stat-card-num" id="stat-total-followers">0</span>
+          <span class="stat-card-sub">across all channels</span>
+          <div class="stat-card-spark" aria-hidden="true"><span id="stat-followers-spark"></span></div>
+        </div>
+        <div class="stat-card" data-stat="views">
+          <header class="stat-card-head">
+            <span class="stat-card-label">30-day views</span>
+            <span class="stat-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+          </header>
+          <span class="stat-card-num" id="stat-total-views">0</span>
+          <span class="stat-card-sub">impressions + plays</span>
+          <div class="stat-card-spark" aria-hidden="true"><span id="stat-views-spark"></span></div>
+        </div>
+        <div class="stat-card" data-stat="engagement">
+          <header class="stat-card-head">
+            <span class="stat-card-label">30-day engagement</span>
+            <span class="stat-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z"/></svg>
+            </span>
+          </header>
+          <span class="stat-card-num" id="stat-total-engagement">0</span>
+          <span class="stat-card-sub">likes + comments + shares</span>
+          <div class="stat-card-spark" aria-hidden="true"><span id="stat-engagement-spark"></span></div>
+        </div>
+        <div class="stat-card" data-stat="channels">
+          <header class="stat-card-head">
+            <span class="stat-card-label">Channels tracked</span>
+            <span class="stat-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </span>
+          </header>
+          <span class="stat-card-num" id="stat-channel-count">0</span>
+          <span class="stat-card-sub">with stats entered</span>
+          <div class="stat-card-spark stat-card-spark-dots" aria-hidden="true"><span id="stat-channels-spark"></span></div>
+        </div>
+      </div>
+
+      <div class="card mix-card" id="mix-card" hidden>
+        <header class="card-head card-head-row">
+          <div>
+            <h2 class="section-title">Follower mix</h2>
+            <p class="section-sub">Where your audience lives, by channel.</p>
+          </div>
+          <div class="mix-summary">
+            <span class="mix-summary-label">Top channel</span>
+            <span class="mix-summary-name" id="mix-top-name">—</span>
+          </div>
+        </header>
+        <div class="card-body">
+          <div class="mix-bar" id="mix-bar" role="img" aria-label="Follower mix by channel"></div>
+          <ul class="mix-legend" id="mix-legend"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <header class="card-head card-head-row">
+          <div>
+            <h2 class="section-title">Channels</h2>
+            <p class="section-sub">Click a channel to update its numbers, or open its native analytics.</p>
+          </div>
+        </header>
+        <div class="card-body">
+          <div class="channel-grid" id="channel-grid">
+            <!-- populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== BRAND VOICE ================== -->
+    <section class="panel" data-panel="voice" aria-labelledby="voice-h" data-active="false" hidden>
+      <div class="hero">
+        <div class="hero-text">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Brand Voice</span>
+          <h1 id="voice-h">Define how your brand sounds.</h1>
+          <p class="hero-sub">Fill this out once. Every post you compose for this brand will use it. Start from a preset or write your own.</p>
+        </div>
+        <aside class="hero-meter" aria-label="Voice completeness">
+          <div class="hero-meter-head">
+            <span class="hero-meter-label">Voice complete</span>
+            <span class="hero-meter-value" id="meter-value">0%</span>
+          </div>
+          <div class="hero-meter-bar"><span class="hero-meter-fill" id="meter-fill"></span></div>
+          <p class="hero-meter-hint" id="meter-hint">Add a brand name to get started.</p>
+        </aside>
+      </div>
+
+      <div class="presets" aria-label="Starter presets">
+        <h2 class="section-title">Start from a preset</h2>
+        <p class="section-sub">Pick the closest fit. You can edit every field after.</p>
+        <div class="preset-grid" id="preset-grid">
+          <!-- populated by app.js -->
+        </div>
+      </div>
+
+      <form id="voice-form" class="form" autocomplete="off" novalidate>
+        <div class="card">
+          <header class="card-head">
+            <h2 class="section-title">Identity</h2>
+            <p class="section-sub">Who the brand is and who it's talking to.</p>
+          </header>
+          <div class="card-body grid grid-2">
+            <label class="field">
+              <span class="field-label">Brand name</span>
+              <input class="input" name="brandName" placeholder="e.g. Archer Industries" />
+            </label>
+            <label class="field">
+              <span class="field-label">One-line description</span>
+              <input class="input" name="brandDesc" placeholder="What the brand does, in plain language" />
+            </label>
+            <label class="field field-full">
+              <span class="field-label">Audience</span>
+              <input class="input" name="audience" placeholder="e.g. operations leaders at mid-size manufacturers" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <header class="card-head">
+            <h2 class="section-title">Voice</h2>
+            <p class="section-sub">How it should feel to read.</p>
+          </header>
+          <div class="card-body">
+            <label class="field">
+              <span class="field-label">Tone (3-5 adjectives)</span>
+              <input class="input" name="tone" placeholder="warm, expert, plainspoken" />
+            </label>
+
+            <div class="grid grid-2">
+              <label class="field">
+                <span class="field-label">Reading level</span>
+                <select class="input" name="readingLevel">
+                  <option value="casual">Casual — like talking to a friend</option>
+                  <option value="professional" selected>Professional — clear and polished</option>
+                  <option value="technical">Technical — for an expert audience</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">Emoji usage</span>
+                <select class="input" name="emoji">
+                  <option value="none">None</option>
+                  <option value="sparing" selected>Sparing — one or two when it adds something</option>
+                  <option value="freely">Freely — emoji are part of the voice</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-2">
+              <label class="field">
+                <span class="field-label">Voice do's <span class="field-hint">one per line</span></span>
+                <textarea class="input" name="dos" rows="4" placeholder="Lead with the customer's problem&#10;Use short sentences&#10;Cite real numbers"></textarea>
+              </label>
+              <label class="field">
+                <span class="field-label">Voice don'ts <span class="field-hint">one per line</span></span>
+                <textarea class="input" name="donts" rows="4" placeholder="No buzzwords (synergy, leverage, unlock)&#10;Don't open with a question&#10;No exclamation points"></textarea>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <header class="card-head">
+            <h2 class="section-title">Examples &amp; rules</h2>
+            <p class="section-sub">Optional, but a good sample post is the single most useful thing here.</p>
+          </header>
+          <div class="card-body">
+            <label class="field">
+              <span class="field-label">Sample post that sounds like the brand</span>
+              <textarea class="input" name="sample" rows="6" placeholder="Paste one post that already sounds right. The AI will use this as a reference."></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">Sign-off / hashtag conventions <span class="field-hint">optional</span></span>
+              <input class="input" name="signoff" placeholder="e.g. always end with #BuiltAtArcher; never use trending tags" />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17 4 12"/></svg>
+            Save brand voice
+          </button>
+          <button type="button" class="btn btn-ghost" id="voice-reset">Reset</button>
+          <span class="form-status" id="voice-status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================== COMPOSE ================== -->
+    <section class="panel" data-panel="compose" aria-labelledby="compose-h" data-active="false" hidden>
+      <div class="hero">
+        <div class="hero-text">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Compose</span>
+          <h1 id="compose-h">Paste a draft. Get an on-brand post.</h1>
+          <p class="hero-sub">Your brand voice + the platform's style = one click away.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <header class="card-head">
+          <h2 class="section-title">Pick a platform</h2>
+        </header>
+        <div class="card-body">
+          <div class="platform-grid" id="platform-grid" role="radiogroup" aria-label="Platform">
+            <!-- populated by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <div class="compose-grid">
+        <div class="card">
+          <header class="card-head">
+            <h2 class="section-title">Your rough draft</h2>
+            <p class="section-sub">Messy is fine — bullets, half-sentences, anything.</p>
+          </header>
+          <div class="card-body">
+            <textarea class="input compose-input" id="compose-draft" rows="14" placeholder="Type or paste your draft here…"></textarea>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" id="compose-run">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                <span class="btn-label-default">Rewrite in brand voice</span>
+                <span class="btn-label-loading" hidden>
+                  <span class="spinner"></span> Rewriting…
+                </span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="compose-clear">Clear</button>
+              <span class="form-status" id="compose-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-output">
+          <header class="card-head card-head-row">
+            <div>
+              <h2 class="section-title">On-brand version</h2>
+              <p class="section-sub" id="compose-platform-label">For LinkedIn</p>
+            </div>
+            <span class="char-counter" id="char-counter" data-state="idle">
+              <span class="char-counter-num" id="char-counter-num">0</span>
+              <span class="char-counter-of" id="char-counter-of">/ 3000</span>
+            </span>
+          </header>
+          <div class="card-body">
+            <div class="output" id="compose-output" data-empty="true">
+              <div class="output-empty">
+                <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="10" y="14" width="44" height="36" rx="4"/>
+                  <path d="M16 24h32M16 32h32M16 40h20"/>
+                </svg>
+                <p>Your rewritten post will appear here.</p>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="compose-copy" disabled>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                Copy to clipboard
+              </button>
+              <span class="form-status" id="copy-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="card" id="history-card" hidden>
+        <header class="card-head card-head-row">
+          <div>
+            <h2 class="section-title">Recent rewrites</h2>
+            <p class="section-sub">Last few posts you've generated, saved in this browser.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="history-clear">Clear all</button>
+        </header>
+        <div class="card-body">
+          <ul class="history-list" id="history-list"></ul>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================== SETTINGS ================== -->
+    <section class="panel" data-panel="settings" aria-labelledby="settings-h" data-active="false" hidden>
+      <div class="hero">
+        <div class="hero-text">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Settings</span>
+          <h1 id="settings-h">Connect an AI provider.</h1>
+          <p class="hero-sub">Bring your own key. It stays in this browser — never sent to BrandBridge servers.</p>
+        </div>
+      </div>
+
+      <form id="settings-form" class="form" autocomplete="off" novalidate>
+        <div class="card">
+          <header class="card-head">
+            <h2 class="section-title">Provider</h2>
+            <p class="section-sub">Pick whichever you have a key for.</p>
+          </header>
+          <div class="card-body">
+            <div class="provider-grid" role="radiogroup" aria-label="AI provider">
+              <button type="button" class="provider" role="radio" aria-checked="true" data-provider="anthropic">
+                <span class="provider-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M14.5 4h2.7L23 20h-2.95l-1.27-3.5h-6.06L11.45 20H8.5L14.5 4zm-.13 9.95h4.06L16.4 8.05 14.37 13.95zM7.5 4l-6 16h2.95l1.18-3.27h.01L6.85 14.4l1.4-3.85L9.5 14.4h.01l1.21 3.33h.01L11.95 20H9l-1.5-4.06L7.5 4z"/></svg>
+                </span>
+                <span class="provider-meta">
+                  <span class="provider-name">Anthropic</span>
+                  <span class="provider-sub">Claude — Opus, Sonnet, Haiku</span>
+                </span>
+                <span class="provider-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17 4 12"/></svg>
+                </span>
+              </button>
+              <button type="button" class="provider" role="radio" aria-checked="false" data-provider="openai">
+                <span class="provider-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M22.28 9.82a5.97 5.97 0 0 0-.51-4.91 6.04 6.04 0 0 0-6.5-2.9A6.06 6.06 0 0 0 4.99 4.07a5.97 5.97 0 0 0-3.99 2.9 6.04 6.04 0 0 0 .74 7.07 5.97 5.97 0 0 0 .51 4.91 6.04 6.04 0 0 0 6.5 2.9 5.97 5.97 0 0 0 4.5 2.01 6.06 6.06 0 0 0 5.79-4.21 5.97 5.97 0 0 0 3.99-2.9 6.04 6.04 0 0 0-.75-7.07zm-9.06 12.66a4.49 4.49 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.78.78 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zM3.55 18.7a4.48 4.48 0 0 1-.54-3.03l.14.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.07.07 0 0 1-.03.06l-4.84 2.79a4.5 4.5 0 0 1-6.13-1.62zM2.3 8.55a4.48 4.48 0 0 1 2.34-1.97v5.68a.77.77 0 0 0 .39.67l5.83 3.37-2.02 1.17a.07.07 0 0 1-.07 0L4 14.7a4.5 4.5 0 0 1-1.7-6.15zm16.55 3.85L12.99 9 15 7.85a.07.07 0 0 1 .07 0l4.83 2.79a4.5 4.5 0 0 1-.68 8.1v-5.68a.77.77 0 0 0-.38-.66zm2-3.03-.14-.08-4.78-2.76a.77.77 0 0 0-.78 0L9.32 9.93V7.6a.07.07 0 0 1 .03-.06l4.84-2.79a4.5 4.5 0 0 1 6.66 4.66zM8.22 13.43l-2.02-1.17a.07.07 0 0 1-.04-.05V6.62a4.5 4.5 0 0 1 7.39-3.46l-.14.08-4.78 2.76a.78.78 0 0 0-.39.68v6.74zm1.1-2.36L11.92 9.5l2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg>
+                </span>
+                <span class="provider-meta">
+                  <span class="provider-name">OpenAI</span>
+                  <span class="provider-sub">GPT-4o, GPT-4o mini</span>
+                </span>
+                <span class="provider-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17 4 12"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <header class="card-head">
+            <h2 class="section-title">Model &amp; key</h2>
+          </header>
+          <div class="card-body">
+            <label class="field">
+              <span class="field-label">Model</span>
+              <select class="input" name="model" id="settings-model"></select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">API key</span>
+              <span class="key-input">
+                <input class="input" type="password" name="apiKey" id="settings-key" placeholder="Paste your API key" autocomplete="off" spellcheck="false" />
+                <button type="button" class="key-toggle" id="settings-key-toggle" aria-label="Show key" aria-pressed="false">
+                  <svg class="key-eye" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </span>
+              <span class="field-hint field-hint-block">Stored locally in your browser only. Never sent to BrandBridge servers.</span>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save settings</button>
+              <button type="button" class="btn btn-ghost" id="settings-test">Test connection</button>
+              <button type="button" class="btn btn-ghost" id="settings-clear">Clear key</button>
+              <span class="form-status" id="settings-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <h3>Where do I get a key?</h3>
+          <ul>
+            <li><strong>Anthropic:</strong> <span>console.anthropic.com → Settings → API Keys</span></li>
+            <li><strong>OpenAI:</strong> <span>platform.openai.com → API Keys</span></li>
+          </ul>
+          <p class="note-fine">If no key is set, Compose will return a clearly-labeled preview so you can still test the form.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ================== ADD-BRAND MODAL ================== -->
+  <div class="modal" id="add-brand-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="add-brand-title">
+      <header class="modal-head">
+        <h2 id="add-brand-title" class="section-title">Add a brand</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+        </button>
+      </header>
+      <form id="add-brand-form" class="modal-body" autocomplete="off" novalidate>
+        <label class="field">
+          <span class="field-label">Brand name</span>
+          <input class="input" id="add-brand-name" name="brandName" placeholder="e.g. Archer Industries" required maxlength="60" />
+          <span class="field-hint field-hint-block">You can edit the full voice and stats after.</span>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Create brand
+          </button>
+          <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================== EDIT-STATS MODAL ================== -->
+  <div class="modal" id="stats-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog modal-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="stats-modal-title">
+      <header class="modal-head">
+        <div class="modal-head-meta">
+          <span class="modal-head-icon" id="stats-modal-icon" aria-hidden="true"></span>
+          <div>
+            <h2 id="stats-modal-title" class="section-title">Channel stats</h2>
+            <p class="section-sub" id="stats-modal-sub">Update the numbers shown on your dashboard.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" data-modal-close aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+        </button>
+      </header>
+      <form id="stats-form" class="modal-body" autocomplete="off" novalidate>
+        <input type="hidden" id="stats-platform" />
+        <div class="grid grid-2">
+          <label class="field">
+            <span class="field-label" id="stats-followers-label">Followers</span>
+            <input class="input" type="number" min="0" name="followers" id="stats-followers" placeholder="0" />
+          </label>
+          <label class="field">
+            <span class="field-label">30-day views / impressions</span>
+            <input class="input" type="number" min="0" name="views" id="stats-views" placeholder="0" />
+          </label>
+          <label class="field">
+            <span class="field-label">30-day engagement</span>
+            <input class="input" type="number" min="0" name="engagement" id="stats-engagement" placeholder="0" />
+            <span class="field-hint field-hint-block">Likes + comments + shares.</span>
+          </label>
+          <label class="field">
+            <span class="field-label">Profile / page URL <span class="field-hint">optional</span></span>
+            <input class="input" type="url" name="profileUrl" id="stats-profile" placeholder="https://…" />
+          </label>
+          <label class="field field-full">
+            <span class="field-label">Custom analytics URL <span class="field-hint">overrides the default link</span></span>
+            <input class="input" type="url" name="analyticsUrl" id="stats-analytics" placeholder="https://…" />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17 4 12"/></svg>
+            Save
+          </button>
+          <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+          <button type="button" class="btn btn-ghost btn-danger-ghost" id="stats-clear">Clear stats</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
